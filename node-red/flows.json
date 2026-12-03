@@ -1,0 +1,49 @@
+[
+  {
+    "id": "btl",
+    "type": "tab",
+    "label": "Thống kê chi phí",
+    "disabled": false
+  },
+  {
+    "id": "in",
+    "type": "http in",
+    "z": "btl",
+    "name": "GET /api/thong-ke",
+    "url": "/api/thong-ke",
+    "method": "get",
+    "x": 170,
+    "y": 100,
+    "wires": [
+      [
+        "calc"
+      ]
+    ]
+  },
+  {
+    "id": "calc",
+    "type": "function",
+    "z": "btl",
+    "name": "Tính tổng và nhóm chi phí",
+    "func": "const giaoDich = [\n    { noiDung: \"Tài liệu học tập\", nhom: \"Học tập\", soTien: 120000 },\n    { noiDung: \"Vé xe buýt\", nhom: \"Đi lại\", soTien: 50000 },\n    { noiDung: \"In báo cáo\", nhom: \"Học tập\", soTien: 80000 },\n    { noiDung: \"Ăn trưa\", nhom: \"Ăn uống\", soTien: 100000 }\n];\nconst theoNhom = {};\nlet tong = 0;\nfor (const { nhom, soTien } of giaoDich) {\n    tong += soTien;\n    theoNhom[nhom] = (theoNhom[nhom] ?? 0) + soTien;\n}\nmsg.headers = { \"Content-Type\": \"application/json; charset=utf-8\" };\nmsg.payload = { ok: true, msg: \"Thống kê chi phí\", tong, theoNhom, giaoDich };\nreturn msg;",
+    "outputs": 1,
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "out"
+      ]
+    ]
+  },
+  {
+    "id": "out",
+    "type": "http response",
+    "z": "btl",
+    "name": "Trả JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 680,
+    "y": 100,
+    "wires": []
+  }
+]
